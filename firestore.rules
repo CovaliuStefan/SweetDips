@@ -1,0 +1,11 @@
+rules_version = '2';
+// SweetDips keeps orders in Firestore, written only by the server with the Admin SDK
+// (create-order function), which ignores these rules. Browsers get no access at all.
+// Read orders in the Firebase console or build an admin page behind a login.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

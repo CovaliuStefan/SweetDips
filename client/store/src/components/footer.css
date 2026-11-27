@@ -1,0 +1,18 @@
+.sd-footer { --on-ink: #f7eddc; --muted: #bfae98; --line: rgb(247 237 220 / .18);
+  background: light-dark(#2a1a14, #0d0806); color: #f7eddc; margin-top: var(--s-7); outline: none; }
+.sd-footer a { color: inherit; }
+.sd-footer .sd-brand { color: var(--on-ink); }
+/* the footer is dark in both themes, so the black line icon is always inverted */
+.sd-footer .sd-brand__icon { filter: invert(1) !important; }
+
+.sd-footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: var(--s-7); padding-block: var(--s-8) var(--s-7); }
+.sd-footer__brand p { margin-top: var(--s-4); max-width: 32ch; opacity: .75; }
+.sd-footer__col h2 { font-family: var(--font-body); font-size: var(--text-xs); letter-spacing: .12em; text-transform: uppercase; opacity: .6; margin-bottom: var(--s-4); }
+.sd-footer__col ul { display: grid; gap: var(--s-3); }
+.sd-footer__col li { display: flex; align-items: flex-start; gap: var(--s-2); }
+.sd-footer__col li svg { flex: none; margin-top: 2px; opacity: .7; }
+.sd-footer__col a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color var(--t-fast); }
+.sd-footer__col a:hover { text-decoration-color: currentColor; }
+.sd-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-5); padding-block: var(--s-5); border-top: 1px solid color-mix(in srgb, var(--on-ink) 18%, transparent); font-size: var(--text-sm); opacity: .7; }
+
+@media (max-width: 760px) { .sd-footer__grid { grid-template-columns: 1fr; gap: var(--s-6); padding-block: var(--s-7) var(--s-6); } }

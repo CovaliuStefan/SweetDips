@@ -1,0 +1,37 @@
+.sd-app { min-height: 100dvh; display: flex; flex-direction: column; position: relative; }
+.sd-main { flex: 1; outline: none; }
+.sd-sentinel { position: absolute; inset: 0 0 auto 0; height: 1px; pointer-events: none; }
+
+.sd-skip { position: absolute; left: var(--s-4); top: -100px; z-index: 100; background: var(--ink); color: var(--on-ink);
+  padding: var(--s-3) var(--s-4); border-radius: var(--r-sm); font-weight: 600; transition: top var(--t-fast); }
+.sd-skip:focus { top: var(--s-4); }
+
+/* icon buttons used in the header, the sheets and the cart */
+.sd-iconbtn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: var(--ink);
+  transition: background var(--t-fast), transform var(--t-fast); }
+.sd-iconbtn:hover { background: var(--surface-2); }
+.sd-iconbtn:active { transform: scale(.94); }
+
+/* side sheets built on <dialog>: used by the cart and the phone menu */
+.sd-sheet { margin: 0; padding: 0; border: 0; background: var(--surface); color: var(--ink); height: 100dvh; max-height: none; max-width: none;
+  width: min(440px, 100vw); overscroll-behavior: contain; box-shadow: var(--shadow-2); overflow: hidden; }
+.sd-sheet--right { margin-inline-start: auto; }
+.sd-sheet--left { margin-inline-end: auto; }
+.sd-sheet:not([open]) { display: none; }
+.sd-sheet::backdrop { background: rgb(30 16 8 / .5); }
+/* nothing behind a modal sheet scrolls */
+body:has(dialog[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sd-sheet { transition: translate .28s var(--ease), display .28s allow-discrete, overlay .28s allow-discrete; }
+  .sd-sheet--right { translate: 100% 0; }
+  .sd-sheet--left { translate: -100% 0; }
+  .sd-sheet[open] { translate: 0 0; }
+  .sd-sheet::backdrop { background: rgb(30 16 8 / 0); transition: background .28s, display .28s allow-discrete, overlay .28s allow-discrete; }
+  .sd-sheet[open]::backdrop { background: rgb(30 16 8 / .5); }
+  @starting-style {
+    .sd-sheet--right[open] { translate: 100% 0; }
+    .sd-sheet--left[open] { translate: -100% 0; }
+    .sd-sheet[open]::backdrop { background: rgb(30 16 8 / 0); }
+  }
+}

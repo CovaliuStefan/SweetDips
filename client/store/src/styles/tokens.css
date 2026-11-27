@@ -1,0 +1,42 @@
+/* SweetDips design tokens. Warm cream paper, cocoa ink, banana yellow as the one bright accent,
+   strawberry only for small signals. Light and dark follow the OS. */
+:root {
+  color-scheme: light dark;
+
+  --paper:     light-dark(#fbf5ea, #17100c);   /* page */
+  --surface:   light-dark(#fffdf8, #211812);   /* cards, popovers, inputs */
+  --surface-2: light-dark(#f3e9d6, #2b2019);   /* soft fills, image grounds */
+  --ink:       light-dark(#2a1a14, #f7eddc);   /* text, primary buttons (cocoa) */
+  --ink-2:     light-dark(#58433a, #d6c8b4);
+  --muted:     light-dark(#7a665b, #a8998a);
+  --line:      light-dark(#e6d9c2, #3a2c22);
+  --line-2:    light-dark(#d2c1a4, #4c3b2e);
+  --on-ink:    light-dark(#fffaf0, #17100c);
+  --banana:    #f4c430;                         /* highlights, selected state */
+  --on-banana: #2a1a14;
+  --banana-soft: light-dark(#fdf0bf, #3a2f10);
+  --berry:     light-dark(#c2304d, #ff6b85);    /* small signals: errors, badges */
+  --ok:        light-dark(#2e7d32, #7bd88a);
+
+  --font-display: "Fraunces", "Georgia", "Times New Roman", serif;
+  --font-body: "DM Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-xs: .75rem; --text-sm: .875rem; --text-md: 1rem; --text-lg: 1.125rem;
+  --text-xl: 1.5rem; --text-2xl: clamp(1.9rem, 1.3rem + 2.2vw, 2.9rem);
+  --text-hero: clamp(2.6rem, 1.4rem + 5.5vw, 5.4rem);
+
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem;
+  --s-6: 2rem; --s-7: 3rem; --s-8: 4.5rem; --s-9: 7rem;
+
+  --r-sm: 10px; --r-md: 16px; --r-lg: 28px; --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgb(60 30 10 / .08);
+  --shadow-2: 0 18px 40px -14px rgb(60 30 10 / .28), 0 2px 6px rgb(60 30 10 / .08);
+
+  --edge: clamp(1rem, 5vw, 3rem);
+  --wrap: 1200px;
+  --header-h: 72px;
+
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t-fast: 140ms; --t-med: 240ms;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }

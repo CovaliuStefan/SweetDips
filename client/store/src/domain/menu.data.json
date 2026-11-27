@@ -1,0 +1,27 @@
+{
+  "currency": "lei",
+  "maxPiecesPerOrder": 60,
+  "shapes": {
+    "full":  { "label": "Banană întreagă", "short": "Întreagă", "pieces": 1, "pieceLabel": "1 bucată" },
+    "half":  { "label": "Jumătăți",        "short": "Jumătăți", "pieces": 3, "pieceLabel": "3 bucăți" },
+    "slice": { "label": "Felii",           "short": "Felii",    "pieces": 5, "pieceLabel": "5 bucăți" }
+  },
+  "toppings": {
+    "darkChocolate":  { "label": "Ciocolată neagră", "price": 7, "image": "dark-chocolate",  "swatch": "#3b2118" },
+    "whiteChocolate": { "label": "Ciocolată albă",   "price": 7, "image": "white-chocolate", "swatch": "#f3e2b8" }
+  },
+  "candies": {
+    "oreo":                     { "label": "Oreo",               "price": 4, "image": "oreo" },
+    "twix":                     { "label": "Twix",               "price": 4, "image": "twix" },
+    "nuci":                     { "label": "Nuci",               "price": 4, "image": "nuci" },
+    "darkChocolateCandy":       { "label": "Fulgi de ciocolată", "price": 2, "image": "bomboane-ciocolata-neagra" },
+    "multicolorChocolateCandy": { "label": "Bomboane colorate",  "price": 2, "image": "bomboane-multicolore" }
+  },
+  "sauces": {
+    "darkChocolateTopping":  { "label": "Sos de ciocolată neagră", "price": 1, "swatch": "#4a2a1c" },
+    "whiteChocolateTopping": { "label": "Sos de ciocolată albă",   "price": 1, "swatch": "#f6ecd2" },
+    "caramelTopping":        { "label": "Caramel",                 "price": 1, "swatch": "#c27a2c" },
+    "strawberryTopping":     { "label": "Sos de căpșuni",          "price": 1, "swatch": "#d33a52" },
+    "honeyTopping":          { "label": "Miere",                   "price": 2, "swatch": "#e6a817" }
+  }
+}

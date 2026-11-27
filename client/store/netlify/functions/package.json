@@ -1,0 +1,7 @@
+{
+  "name": "sweetdips-functions",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": { "test": "node --test test/orders.test.js" },
+  "dependencies": { "firebase-admin": "^12.7.0" }
+}

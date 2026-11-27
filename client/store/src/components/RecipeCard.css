@@ -1,0 +1,56 @@
+/* menu recipe card. The cell is the size container, so the card adapts to the column it is in. */
+.recipe-cell { container: recipe / inline-size; min-width: 0; }
+
+.recipe { display: flex; flex-direction: column; height: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+
+.recipe__media { position: relative; aspect-ratio: 4 / 3; background: var(--surface-2); }
+.recipe__topping { width: 100%; height: 100%; object-fit: cover; }
+/* the candy sits on the chocolate like a second plate */
+.recipe__candy { position: absolute; right: var(--s-4); bottom: var(--s-4); width: 34%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%;
+  border: 4px solid var(--surface); box-shadow: var(--shadow-2); background: var(--surface); }
+
+.recipe__body { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-4); flex: 1; }
+.recipe__title { font-size: clamp(1.2rem, 1rem + 1.2cqi, 1.5rem); line-height: 1.15; }
+.recipe__desc { color: var(--muted); font-size: var(--text-sm); margin-top: calc(var(--s-1) * -1); }
+
+/* pack size: native radios, drawn as three segments */
+.recipe__shapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2); border: 0; margin: var(--s-1) 0 0; padding: 0; min-width: 0; }
+.shape-option { position: relative; display: grid; align-content: center; justify-items: center; gap: 2px; min-height: 56px; padding: var(--s-2);
+  border: 1px solid var(--line-2); border-radius: var(--r-md); background: var(--paper); cursor: pointer; text-align: center;
+  transition: border-color var(--t-fast), background var(--t-fast); }
+.shape-option:hover { border-color: var(--ink); }
+.shape-option input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.shape-option__name { font-size: var(--text-sm); font-weight: 700; line-height: 1.1; }
+.shape-option__meta { font-size: var(--text-xs); color: var(--muted); line-height: 1.1; }
+.shape-option:has(input:checked) { background: var(--banana); border-color: var(--banana); color: var(--on-banana); }
+.shape-option:has(input:checked) .shape-option__meta { color: var(--on-banana); opacity: .8; }
+.shape-option:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.recipe__buy { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); margin-top: auto; padding-top: var(--s-2); }
+.recipe__price { display: grid; line-height: 1.15; }
+.recipe__price strong { font-family: var(--font-display); font-size: var(--text-xl); }
+.recipe__price span { color: var(--muted); font-size: var(--text-xs); }
+.recipe__buy .btn { flex: none; min-width: 9.5rem; }
+
+.recipe__custom { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; font-size: var(--text-sm); font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; margin-top: calc(var(--s-2) * -1); }
+.recipe__custom:hover { text-decoration-thickness: 2px; }
+
+/* a narrow column can wrap the title to two lines: reserve them so the rows still line up */
+@container recipe (max-width: 360px) {
+  .recipe__title { min-height: 2.3em; display: flex; align-items: flex-end; }
+}
+/* narrow column: price above, full width button */
+@container recipe (max-width: 300px) {
+  .recipe__buy { flex-direction: column; align-items: stretch; }
+  .recipe__buy .btn { width: 100%; }
+  .shape-option__meta { display: none; }
+}
+/* wide column: more room for the photos and the text */
+@container recipe (min-width: 380px) {
+  .recipe__body { padding: var(--s-5); gap: var(--s-4); }
+  .recipe__candy { width: 30%; }
+}
+
+/* phones: a shorter photo so the list is not endless */
+@media (max-width: 560px) { .recipe__media { aspect-ratio: 16 / 10; } .recipe__title { min-height: 0; } }

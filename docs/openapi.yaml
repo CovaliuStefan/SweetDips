@@ -1,0 +1,200 @@
+openapi: 3.0.3
+info:
+  title: SweetDips order API
+  version: 1.0.0
+  description: |
+    One endpoint, a Netlify function. The browser sends what the customer picked, the server
+    validates it, prices it again from the menu data (the price in the request, if any, is ignored)
+    and saves the order in Firestore. Nothing is charged online: payment is on delivery.
+servers:
+  - url: https://YOUR-SITE.netlify.app
+    description: Production (replace with your Netlify URL)
+  - url: http://localhost:8888
+    description: "`npx netlify dev`"
+paths:
+  /.netlify/functions/create-order:
+    post:
+      summary: Place an order
+      operationId: createOrder
+      description: |
+        Limits: request body up to 16 KB, up to 30 different products, 1 to 30 packs of each,
+        at most 60 pieces in the whole order, 8 requests per minute per IP (per function instance).
+        Browsers from other sites are refused (see `ALLOWED_ORIGINS`). With `ORDERS_DRY_RUN=true`
+        the order is validated and priced but not saved.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderRequest"
+            example:
+              customer:
+                name: Maria Ionescu
+                email: maria@example.com
+                phone: "0722 123 456"
+                city: Iași
+                street: Strada Palat 5
+                payment: cash
+              note: Sunați la interfon.
+              items:
+                - { shape: full, topping: darkChocolate, candy: oreo, sauce: null, qty: 2 }
+      responses:
+        "201":
+          description: Order received.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderCreated"
+              example:
+                orderId: SD-7K3MQX
+                total: 22
+                currency: lei
+                pieces: 2
+        "400":
+          description: |
+            The order is not valid: bad JSON, an invalid form field (`fields` says which),
+            an empty cart, an unknown ingredient, a quantity out of range or too many pieces.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                formField:
+                  value:
+                    error: Verifică datele de livrare.
+                    fields:
+                      email: Adresa de email nu este validă.
+                      phone: Numărul de telefon nu este valid.
+                emptyCart:
+                  value:
+                    error: Coșul este gol.
+        "403":
+          description: The request comes from an origin that is not allowed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "405":
+          description: Only POST (and OPTIONS for CORS preflight, which answers 204) is accepted.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Request body larger than 16 KB.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Too many requests from the same IP in a minute.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "502":
+          description: |
+            The order was valid but could not be saved (database error). The message is generic,
+            details stay in the server log.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+components:
+  schemas:
+    OrderRequest:
+      type: object
+      required: [customer, items]
+      properties:
+        customer:
+          $ref: "#/components/schemas/Customer"
+        items:
+          type: array
+          minItems: 1
+          maxItems: 30
+          items:
+            $ref: "#/components/schemas/OrderItem"
+        note:
+          type: string
+          maxLength: 300
+        website:
+          type: string
+          description: Honeypot field. The form keeps it hidden and empty; bots fill it and get a fake success.
+    Customer:
+      type: object
+      required: [name, email, phone, city, street]
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 80
+        email:
+          type: string
+          format: email
+          maxLength: 120
+        phone:
+          type: string
+          description: 8 to 18 characters, digits with optional +, spaces, dots, dashes and brackets.
+          example: "0722 123 456"
+        city:
+          type: string
+          minLength: 2
+          maxLength: 60
+        street:
+          type: string
+          minLength: 4
+          maxLength: 120
+        payment:
+          type: string
+          enum: [cash, card]
+          default: cash
+          description: How the customer plans to pay on delivery. Recorded only, nothing is charged online.
+    OrderItem:
+      type: object
+      required: [shape, topping]
+      properties:
+        shape:
+          type: string
+          enum: [full, half, slice]
+          description: A pack is 1 piece (full), 3 pieces (half) or 5 pieces (slice).
+        topping:
+          type: string
+          enum: [darkChocolate, whiteChocolate]
+        candy:
+          type: string
+          nullable: true
+          enum: [oreo, twix, nuci, darkChocolateCandy, multicolorChocolateCandy]
+        sauce:
+          type: string
+          nullable: true
+          enum: [darkChocolateTopping, whiteChocolateTopping, caramelTopping, strawberryTopping, honeyTopping]
+        qty:
+          type: integer
+          minimum: 1
+          maximum: 30
+          default: 1
+          description: Number of packs.
+    OrderCreated:
+      type: object
+      properties:
+        orderId:
+          type: string
+          pattern: "^SD-[A-Z0-9]{6}$"
+        total:
+          type: integer
+          description: Total computed by the server.
+        currency:
+          type: string
+          example: lei
+        pieces:
+          type: integer
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+        fields:
+          type: object
+          additionalProperties:
+            type: string
+          description: Present on form validation errors, one message per field.

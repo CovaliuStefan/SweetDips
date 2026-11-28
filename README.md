@@ -78,12 +78,12 @@ ORDERS_DRY_RUN=true npx netlify dev
 
 ## Deploy for free on Netlify
 
-**With no keys at all (demo):** import the repo in Netlify, set the **base directory** to `client/store` and add no environment variables. Everything works; orders are checked and priced on the server but not saved, and the confirmation page says it is a demo.
+**With no keys at all (demo):** import the repo in Netlify and add no environment variables (the `netlify.toml` in the repository root already points Netlify at `client/store`, nothing to type in the dashboard). Everything works; orders are checked and priced on the server but not saved, and the confirmation page says it is a demo.
 
 **To save orders for real:**
 
 1. Push the repo to GitHub and import it in Netlify.
-2. Set the **base directory** to `client/store`. The build command, publish directory and functions folder are already in `netlify.toml`.
+2. Nothing to set: the base directory, build command, publish folder and functions folder are all in `netlify.toml` at the repository root.
 3. Add the environment variables in Site settings, Environment variables:
    - `FIREBASE_SERVICE_ACCOUNT`: the JSON of a Firebase service account (Project settings, Service accounts, Generate new private key), or the same JSON as base64. Orders are saved in the `orders` collection.
    - `ORDERS_DRY_RUN=true` forces demo mode even when a service account is set.
@@ -108,7 +108,7 @@ The original repo had `server/.env` committed, with a MySQL root password in it.
 cd client/store && npm test
 
 # order function: validation, server pricing, abuse limits
-cd client/store/netlify/functions && npm install && npm test
+cd client/store && npm run test:functions
 ```
 
 The function tests include one that prices every possible recipe from the data file and checks that the server and the app compute the same number. Both run in CI on every push.

@@ -139,3 +139,5 @@ body:has(dialog[open]) { overflow: hidden; }
   .co-receipt > div { padding-inline: var(--s-4); }
   .co-dialog-actions .btn { flex: 1; }
 }
+
+.co-demo { margin: 0 auto; max-width: 52ch; padding: var(--s-3) var(--s-4); border-radius: var(--r-md); background: var(--banana-soft); color: var(--ink); font-size: var(--text-sm); line-height: 1.5; }

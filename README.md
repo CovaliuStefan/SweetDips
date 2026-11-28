@@ -78,11 +78,15 @@ ORDERS_DRY_RUN=true npx netlify dev
 
 ## Deploy for free on Netlify
 
+**With no keys at all (demo):** import the repo in Netlify, set the **base directory** to `client/store` and add no environment variables. Everything works; orders are checked and priced on the server but not saved, and the confirmation page says it is a demo.
+
+**To save orders for real:**
+
 1. Push the repo to GitHub and import it in Netlify.
 2. Set the **base directory** to `client/store`. The build command, publish directory and functions folder are already in `netlify.toml`.
 3. Add the environment variables in Site settings, Environment variables:
    - `FIREBASE_SERVICE_ACCOUNT`: the JSON of a Firebase service account (Project settings, Service accounts, Generate new private key), or the same JSON as base64. Orders are saved in the `orders` collection.
-   - or `ORDERS_DRY_RUN=true` for a public demo that doesn't save anything.
+   - `ORDERS_DRY_RUN=true` forces demo mode even when a service account is set.
    - `ALLOWED_ORIGINS` (optional): your own domain, if the site is served from one besides the Netlify URL.
 4. In the Firebase console paste the rules from [`firestore.rules`](firestore.rules): they deny every browser access, the function uses the Admin SDK and is not affected.
 

@@ -36,13 +36,16 @@ async function createOrder(body, save) {
         createdAt: new Date().toISOString(),
     };
 
+    let outcome;
     try {
-        await save(order);
+        outcome = await save(order);
     } catch (error) {
         console.error('Could not save order', order.id, error.message);
         return { status: 502, body: { error: 'Nu am putut salva comanda. Încearcă din nou în câteva secunde.' } };
     }
-    return { status: 201, body: { orderId: order.id, total: order.total, currency: order.currency, pieces: order.pieces } };
+    // demo = the order was checked and priced but not stored (no database connected)
+    const demo = Boolean(outcome && outcome.saved === false);
+    return { status: 201, body: { orderId: order.id, total: order.total, currency: order.currency, pieces: order.pieces, demo } };
 }
 
 module.exports = { createOrder, newOrderId };

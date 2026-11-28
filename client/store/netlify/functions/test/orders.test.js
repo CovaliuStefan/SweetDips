@@ -55,3 +55,18 @@ test('the server pricing agrees with the data file for every recipe', () => {
       assert.strictEqual(pricing.linePrice({ shape, topping, candy, sauce, qty: 1 }), expected);
     }
 });
+
+test('without a database the order is checked and priced but reported as a demo', async () => {
+  const demo = await createOrder(good, async () => ({ saved: false }));
+  assert.strictEqual(demo.status, 201);
+  assert.strictEqual(demo.body.demo, true);
+  const real = await createOrder(good, async () => ({ saved: true }));
+  assert.strictEqual(real.body.demo, false);
+});
+
+test('the default store works with no keys: nothing is saved, no error', async () => {
+  delete process.env.FIREBASE_SERVICE_ACCOUNT;
+  delete process.env.ORDERS_DRY_RUN;
+  const { saveOrder } = require('../lib/store');
+  assert.deepStrictEqual(await saveOrder({ id: 'SD-TEST01' }), { saved: false });
+});

@@ -47,6 +47,11 @@ export default function OrderDone() {
                 <p className="eyebrow">Comandă trimisă</p>
                 <h1 ref={heading} tabIndex={-1}>Mulțumim, am primit comanda!</h1>
                 <p className="co-lead">Păstrează numărul comenzii, ți-l cerem dacă ne suni.</p>
+                {order.demo && (
+                    <p className="co-demo" role="note">
+                        Aceasta este o versiune demo: comanda a fost verificată și calculată, dar nu a fost salvată și nu va fi livrată.
+                    </p>
+                )}
 
                 <dl className="co-receipt">
                     <div><dt>Număr comandă</dt><dd className="co-order-id">{order.orderId}</dd></div>

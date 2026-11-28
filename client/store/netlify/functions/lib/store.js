@@ -1,5 +1,6 @@
 // Where orders are saved: Firestore through the Admin SDK (server only).
-// With ORDERS_DRY_RUN=true nothing is saved, so the public demo works without a database.
+// Demo mode: with ORDERS_DRY_RUN=true, or when no FIREBASE_SERVICE_ACCOUNT is set, orders are
+// validated and priced but not saved, so the shop works on free hosting with no keys at all.
 let db = null;
 
 function getDb() {
@@ -15,9 +16,11 @@ function getDb() {
     return db;
 }
 
+// returns { saved } so the caller can tell the visitor when it was only a demo
 async function saveOrder(order) {
-    if (process.env.ORDERS_DRY_RUN === 'true') return;
+    if (process.env.ORDERS_DRY_RUN === 'true' || !process.env.FIREBASE_SERVICE_ACCOUNT) return { saved: false };
     await getDb().collection('orders').doc(order.id).set(order);
+    return { saved: true };
 }
 
 module.exports = { saveOrder };

@@ -76,7 +76,7 @@ export default function Checkout() {
                 items,
                 note: values.note,
             });
-            const order = { orderId: result.orderId, total: result.total, currency: result.currency, pieces: result.pieces, city: check.value.city, payment: values.payment };
+            const order = { orderId: result.orderId, total: result.total, currency: result.currency, pieces: result.pieces, demo: Boolean(result.demo), city: check.value.city, payment: values.payment };
             saveLastOrder(order);
             navigate('/comanda/multumim', { replace: true, state: { order } });
             dispatch(clearCart());
